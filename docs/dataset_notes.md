@@ -75,7 +75,8 @@ The exact file format, labels, licensing and preprocessing requirements must be 
 
 ## 7. Dataset Status
 
-- [ ] Download SR-BH 2020
+- [x] Download SR-BH 2020 (`data/raw/data_capec_multilabel.csv`)
+- [x] Download BCCC-SFU-SQLInj-2023 (`data/raw/BCCC-SFU-SQLInj-2023.csv`)
 - [ ] Verify the CSV filename and columns
 - [ ] Inspect class distribution and multi-label records
 - [ ] Finalize the label mapping

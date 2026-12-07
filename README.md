@@ -47,7 +47,7 @@ Reserved for later testing of detection performance on evasive SQL Injection que
 
 Dataset information: https://www.yorku.ca/research/bccc/ucs-technical/cybersecurity-datasets-cds/sql-injection-attack-bccc-sfu-sqlinj-2023/
 
-Dataset versions, label mappings, preprocessing and split strategies will be documented before final evaluation.
+Downloaded to `data/raw/BCCC-SFU-SQLInj-2023.csv` from the official source. Dataset versions, label mappings, preprocessing and split strategies will be documented before final evaluation.
 
 ## 6. Core Research Papers
 
@@ -72,14 +72,41 @@ No performance claims will be made until experiments have been completed.
 
 ## 8. Technology Stack
 
-- Python
-- pandas and scikit-learn
-- XGBoost
-- FastAPI and Uvicorn for the planned request API
-- Git and GitHub for version control
+- Backend: Python, pandas, scikit-learn, XGBoost, Flask (demo gateway, Step 1.6)
+- Frontend: React (lightweight, created with Vite) for the demo dashboard, added in a later step
+- Version control: Git and GitHub
 
-## 9. Project Status
+## 9. Project Structure
 
-**Current phase:** Phase 1, dataset inspection and baseline development.
+```
+SentinelWAF/
+├── backend/          Python: feature pipeline, training, evaluation, gateway
+│   ├── src/          Source modules (features, dataset inspection, training)
+│   ├── tests/        Unit tests (added in Phase 2, Step 2.2)
+│   └── requirements.txt
+├── frontend/         React demo UI (scaffolded in a later step)
+├── data/
+│   ├── raw/          Original datasets, not committed to Git
+│   └── processed/    Cleaned data and train/test splits, not committed
+├── artifacts/        Saved models, metrics and plots, not committed
+├── docs/             Dataset notes and literature review
+└── README.md
+```
 
-The baseline model and evaluation results are pending execution on the selected dataset.
+Run Python commands from the repository root, for example:
+
+```
+pip install -r backend/requirements.txt
+python backend/src/inspect_dataset.py
+```
+
+## 10. Project Status
+
+**Current phase:** Phase 1, Step 1.1 (data setup).
+
+- [x] SR-BH 2020 dataset available at `data/raw/data_capec_multilabel.csv`
+- [x] BCCC-SFU-SQLInj-2023 downloaded to `data/raw/BCCC-SFU-SQLInj-2023.csv` (robustness set, not used for training)
+- [ ] Inspect labels and class balance, remove duplicates, stratified split
+- [ ] Feature pipeline, model training and evaluation
+
+No baseline results exist yet. No performance claims will be made until experiments are complete.

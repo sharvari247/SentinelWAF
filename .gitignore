@@ -5,13 +5,19 @@ __pycache__/
 venv/
 .env
 
-# Dataset files: keep large raw datasets out of Git
+# Datasets: large files stay out of Git (folders are kept via .gitkeep)
 data/raw/*
 !data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
 
 # Generated models and experiment outputs
 artifacts/*
 !artifacts/.gitkeep
+
+# Frontend build output
+frontend/node_modules/
+frontend/dist/
 
 # Local IDE and OS files
 .vscode/
