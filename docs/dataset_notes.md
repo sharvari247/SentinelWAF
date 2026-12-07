@@ -77,9 +77,9 @@ The exact file format, labels, licensing and preprocessing requirements must be 
 
 - [x] Download SR-BH 2020 (`data/raw/data_capec_multilabel.csv`)
 - [x] Download BCCC-SFU-SQLInj-2023 (`data/raw/BCCC-SFU-SQLInj-2023.csv`)
-- [ ] Verify the CSV filename and columns
-- [ ] Inspect class distribution and multi-label records
-- [ ] Finalize the label mapping
-- [ ] Document train, validation and test splitting
+- [x] Verify the CSV filename and columns
+- [x] Inspect class distribution and multi-label records
+- [x] Finalize the label mapping (5 primary classes plus Other Attack; multi-label records excluded from the baseline; see docs/results/step1_1_class_distribution.md)
+- [x] Document train/test splitting (stratified 80/20, random_state=42, duplicates removed on request fields plus label set)
 - [ ] Train and evaluate the initial baseline
 - [ ] Prepare a separate robustness evaluation using BCCC-SFU-SQLInj-2023
