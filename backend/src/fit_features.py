@@ -72,7 +72,7 @@ def main() -> None:
         "# Step 1.2: Feature Pipeline\n\n"
         "Request text is built from `request_http_method`, `request_http_request` "
         "(path and query string) and `request_body`. Response fields are not used.\n\n"
-        "Transformer: character n-gram TF-IDF (`char_wb`, 3 to 5, max 20,000 features, "
+        "Transformer: character n-gram TF-IDF (`char_wb`, 3 to 5, max 5,000 features, "
         "min_df=5, sublinear_tf) concatenated with standardized engineered features "
         "(length, special-character counts, quote and separator counts, SQL and shell "
         "keyword counts, traversal markers, percent-encoding and decode-length delta).\n\n"

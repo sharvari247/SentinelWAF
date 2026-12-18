@@ -89,7 +89,7 @@ class RequestFeatureTransformer(BaseEstimator, TransformerMixin):
     Input to fit/transform is a DataFrame with REQUEST_COLUMNS.
     """
 
-    def __init__(self, max_text_features: int = 20000, ngram_min: int = 3, ngram_max: int = 5):
+    def __init__(self, max_text_features: int = 5000, ngram_min: int = 3, ngram_max: int = 5):
         self.max_text_features = max_text_features
         self.ngram_min = ngram_min
         self.ngram_max = ngram_max
