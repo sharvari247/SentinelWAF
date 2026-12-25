@@ -1,0 +1,7 @@
+,pred: Normal,pred: SQL Injection,pred: OS Command Injection,pred: Path Traversal,pred: Protocol Manipulation,pred: Other Attack
+true: Normal,17271,16,31,9,807,58
+true: SQL Injection,97,36259,35,7,83,100
+true: OS Command Injection,4,1,559,3,16,5
+true: Path Traversal,5,0,5,2273,11,7
+true: Protocol Manipulation,28,0,14,5,582,15
+true: Other Attack,121,7,29,13,175,15703
