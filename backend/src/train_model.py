@@ -64,6 +64,26 @@ def same_params(row: dict, params: dict) -> bool:
     return all(row.get(k) == v for k, v in params.items())
 
 
+ROUND1_PATH = Path("artifacts/tuning_round1_cap300.json")
+
+
+def round1_note() -> str:
+    """Record the first tuning round, which was capped at 300 rounds."""
+    if not ROUND1_PATH.exists():
+        return ""
+    rows = json.loads(ROUND1_PATH.read_text())
+    lines = [
+        "## Earlier tuning round (capped at 300 rounds)\n",
+        "The first round stopped at the 300-round cap, so the models had not converged. "
+        "It was rerun with an 800-round cap; the table above is the rerun.\n",
+        "| max_depth | best_iteration | val_macro_f1 |",
+        "|---|---:|---:|",
+    ]
+    lines += [f"| {r['max_depth']} | {r['best_iteration']} | {r['val_macro_f1']:.4f} |"
+              for r in rows]
+    return "\n".join(lines) + "\n\n"
+
+
 def main() -> None:
     df = pd.read_csv(CLEAN_PATH, low_memory=False)
     df[REQUEST_COLUMNS] = df[REQUEST_COLUMNS].fillna("")
@@ -179,6 +199,7 @@ def main() -> None:
         f"## Selected settings\n\n{json.dumps(best_params)}, "
         f"n_estimators={best_rounds}\n\n"
         f"Final model trained on the full training split in {train_seconds:.1f} s.\n\n"
+        + round1_note() +
         "Saved artifacts: `artifacts/xgb_baseline.json`, `artifacts/label_classes.json`, "
         "`artifacts/test_predictions.csv`.\n",
         encoding="utf-8",

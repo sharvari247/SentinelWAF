@@ -44,6 +44,40 @@ CLASS_ORDER = [
 NORMAL = "Normal"
 
 
+CLEAN_PATH = Path("data/processed/sr_bh_clean.csv")
+PM = "Protocol Manipulation"
+
+
+def protocol_manipulation_profile() -> str:
+    """Share of each class that looks like ordinary traffic, from training rows.
+
+    Used to check whether the Protocol Manipulation label is separable from
+    normal requests by request content.
+    """
+    df = pd.read_csv(CLEAN_PATH, low_memory=False, keep_default_na=False)
+    train = df[df["split"] == "train"]
+    rows = []
+    for cls in ["Normal", PM, "SQL Injection"]:
+        sub = train[train["class"] == cls]
+        target = sub["request_http_request"]
+        rows.append(
+            f"| {cls} | {len(sub):,} | "
+            f"{target.str.match(r'^/(blog|icons|$)').mean():.1%} | "
+            f"{(sub['request_body'] == '').mean():.1%} | "
+            f"{target.str.contains(r'www[.]|[.]com', regex=True).mean():.1%} |"
+        )
+    return (
+        "\n## Protocol Manipulation analysis (training split)\n\n"
+        "Share of each class whose request target starts with /blog, /icons or / "
+        "(ordinary site paths), with an empty body, and containing a `www.` or `.com` "
+        "string. If the Protocol Manipulation label reflected a distinct request pattern, "
+        "its profile would differ clearly from Normal. It does not, which suggests label "
+        "noise or a weakly defined class.\n\n"
+        "| Class | Train rows | Ordinary site path | Empty body | www./.com string |\n"
+        "|---|---:|---:|---:|---:|\n" + "\n".join(rows) + "\n"
+    )
+
+
 def fmt(x: float) -> str:
     return f"{x:.4f}"
 
@@ -169,7 +203,8 @@ def main() -> None:
         "- Results are performance against the SR-BH 2020 labels, not proof of "
         "real-world WAF effectiveness (see `docs/dataset_notes.md`).\n"
         "- Multi-label records were excluded before training, so these results "
-        "apply to single-label requests only.\n",
+        "apply to single-label requests only.\n"
+        + protocol_manipulation_profile(),
         encoding="utf-8",
     )
 
