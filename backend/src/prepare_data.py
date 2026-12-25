@@ -96,7 +96,9 @@ def prepare(raw_path: Path, test_size: float, random_state: int, log: list) -> p
     df = df.loc[~multi].copy()
 
     df["label_raw"] = df["label_set"]
-    df["class"] = df["label_raw"].map(lambda s: map_class(s) if s else OTHER_CLASS)
+    if (df["n_labels"] == 0).any():
+        raise ValueError("Records with no label found; the cleaning rule must be decided first.")
+    df["class"] = df["label_raw"].map(map_class)
 
     train_idx, test_idx = train_test_split(
         df.index,
