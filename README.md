@@ -102,11 +102,13 @@ python backend/src/inspect_dataset.py
 
 ## 10. Project Status
 
-**Current phase:** Phase 1, Step 1.1 (data setup).
+**Current phase:** Phase 1, Steps 1.1 to 1.4 complete. Step 1.5 next.
 
-- [x] SR-BH 2020 dataset available at `data/raw/data_capec_multilabel.csv`
-- [x] BCCC-SFU-SQLInj-2023 downloaded to `data/raw/BCCC-SFU-SQLInj-2023.csv` (robustness set, not used for training)
-- [ ] Inspect labels and class balance, remove duplicates, stratified split
-- [ ] Feature pipeline, model training and evaluation
+- [x] Step 1.1: data setup, deduplication, stratified split (`backend/src/prepare_data.py`)
+- [x] Step 1.2: feature pipeline, transformer saved and reload-checked (`backend/src/features.py`, `backend/src/fit_features.py`)
+- [x] Step 1.3: XGBoost training (`backend/src/train_model.py`)
+- [x] Step 1.4: baseline evaluation (`backend/src/evaluate_baseline.py`, results in `docs/results/`)
+- [ ] Step 1.5: request-processing module
+- [ ] Step 1.6: Flask demo gateway in front of DVWA
 
-No baseline results exist yet. No performance claims will be made until experiments are complete.
+Dataset status and results are in `docs/dataset_notes.md` and `docs/results/`. No performance claims beyond the Step 1.4 results.

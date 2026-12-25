@@ -48,7 +48,7 @@ GRID = {
     "min_child_weight": [1],
 }
 FIXED = {
-    "n_estimators": 300,
+    "n_estimators": 800,
     "subsample": 0.7,
     "colsample_bytree": 0.3,
     "tree_method": "hist",
@@ -56,7 +56,7 @@ FIXED = {
     "n_jobs": -1,
     "random_state": SEED,
     "eval_metric": "mlogloss",
-    "early_stopping_rounds": 20,
+    "early_stopping_rounds": 30,
 }
 
 

@@ -123,9 +123,6 @@ class RequestFeatureTransformer(BaseEstimator, TransformerMixin):
         scaled = self.scaler_.transform(numeric.to_numpy(dtype=np.float64))
         return hstack([text_matrix, csr_matrix(scaled.astype(np.float32))]).tocsr()
 
-    def get_feature_names_out_count(self) -> int:
-        return len(self.tfidf_.vocabulary_) + len(self.numeric_columns_)
-
 
 def save_transformer(transformer: RequestFeatureTransformer, path) -> None:
     joblib.dump(transformer, path)
